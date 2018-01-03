@@ -40,14 +40,14 @@ And *@Retention* just states whether the annotation will be available to the <b>
 `}`<br/>
 We’ve also included the @Component annotation, as our class also needs to be a Spring bean to be detected. Essentially, this is the class where we will implement the logic that we want our custom annotation to inject.
 
-6. Creating our Pointcut and Advice
-Now, let’s create our pointcut and advice. This will be an annotated method that lives in our aspect:
+### Creating our Pointcut and Advice
+This will be an annotated method that lives in our aspect:
 
 
-@Around("@annotation(LogExecutionTime)")
-public Object logExecutionTime(ProceedingJoinPoint joinPoint) throws Throwable {
-    return joinPoint.proceed();
-}
+`@Around("@annotation(LogExecutionTime)")`<br/>
+`public Object logExecutionTime(ProceedingJoinPoint joinPoint) throws Throwable {`<br/>
+   ` return joinPoint.proceed();`<br/>
+`}`<br/>
 Technically this doesn’t change the behavior of anything yet, but there’s still quite a lot going on that needs analysis.
 
 First, we have annotated our method with @Around. This is our advice, and around advice means we are adding extra code both before and after method execution. There are other types of advice, such as before and after but they will be left out of scope for this article.
@@ -58,21 +58,21 @@ The method logExecutionTime() itself is our advice. There is a single argument, 
 
 Finally, when our annotated method ends up being called, what will happen is our advice will be called first. Then it’s up to our advice to decide what to do next. In our case, our advice is doing nothing other than calling proceed(), which is the just calling the original annotated method.
 
-7. Logging our Execution Time
+### Logging our Execution Time
 Now we have our skeleton in place, all we need to do is add some extra logic to our advice. This will be what logs the execution time in addition to calling the original method. Let’s add this extra behavior to our advice:
 
 
-@Around("@annotation(LogExecutionTime)")
-public Object logExecutionTime(ProceedingJoinPoint joinPoint) throws Throwable {
-    long start = System.currentTimeMillis();
+`@Around("@annotation(LogExecutionTime)")`<br/>
+`public Object logExecutionTime(ProceedingJoinPoint joinPoint) throws Throwable {`<br/>
+  `  long start = System.currentTimeMillis();`<br/>
  
-    Object proceed = joinPoint.proceed();
+    `Object proceed = joinPoint.proceed();`<br/>
  
-    long executionTime = System.currentTimeMillis() - start;
+   ` long executionTime = System.currentTimeMillis() - start;`<br/>
  
-    System.out.println(joinPoint.getSignature() + " executed in " + executionTime + "ms");
-    return proceed;
-}
+   ` System.out.println(joinPoint.getSignature() + " executed in " + executionTime + "ms");`<br/>
+   ` return proceed;`<br/>
+`}`<br/>
 Again, we’ve not done anything that’s particularly complicated here. We’ve just recorded the current time, executed the method, then printed the amount of time it took to the console. We’re also logging the method signature, which is provided to use the joinpoint instance. We would also be able to gain access to other bits of information if we wanted to, such as method arguments.
 
 Now, let’s try annotating a method with @LogExecutionTime, and then executing it to see what happens. Note that this must be a Spring Bean to work correctly:
