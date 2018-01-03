@@ -77,12 +77,12 @@ Again, we’ve not done anything that’s particularly complicated here. We’ve
 
 Now, let’s try annotating a method with @LogExecutionTime, and then executing it to see what happens. Note that this must be a Spring Bean to work correctly:
 
-@LogExecutionTime
-public void serve() throws InterruptedException {
-    Thread.sleep(2000);
-}
+`@LogExecutionTime`<br/>
+`public void serve() throws InterruptedException {`<br/>
+    `Thread.sleep(2000);`<br/>
+`}`<br/>
 After execution, we should see the following logged to the console:
 
 void org.baeldung.Service.serve() executed in 2030ms
-8. Conclusion
+### Conclusion
 In this article, we’ve leveraged Spring Boot AOP to create our custom annotation, which we can apply to Spring beans to inject extra behavior to them at runtime.
