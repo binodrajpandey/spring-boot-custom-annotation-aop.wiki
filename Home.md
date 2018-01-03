@@ -70,7 +70,7 @@ Now we have our skeleton in place, all we need to do is add some extra logic to 
  
    ` long executionTime = System.currentTimeMillis() - start;`<br/>
  
-   ` System.out.println(joinPoint.getSignature() + " executed in " + executionTime + "ms");`<br/>
+   ` System.out.println(joinPoint.getSignature().getName() + " executed in " + executionTime + "ms");`<br/>
    ` return proceed;`<br/>
 `}`<br/>
 Again, we’ve not done anything that’s particularly complicated here. We’ve just recorded the current time, executed the method, then printed the amount of time it took to the console. We’re also logging the method signature, which is provided to use the joinpoint instance. We would also be able to gain access to other bits of information if we wanted to, such as method arguments.
@@ -83,6 +83,6 @@ Now, let’s try annotating a method with @LogExecutionTime, and then executing 
 `}`<br/>
 After execution, we should see the following logged to the console:
 
-void org.baeldung.Service.serve() executed in 2030ms
+*void serve() executed in 2030ms*
 ### Conclusion
 In this article, we’ve leveraged Spring Boot AOP to create our custom annotation, which we can apply to Spring beans to inject extra behavior to them at runtime.
