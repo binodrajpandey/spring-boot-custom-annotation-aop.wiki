@@ -20,8 +20,9 @@ The annotation we are going to create is one which will be used to log the amoun
 
 `@Target(ElementType.METHOD)`<br/>
 `@Retention(RetentionPolicy.RUNTIME)`<br/>
-`public @interface LogExecutionTime {`<br/>
- 
+`public @interface LoggedInBy{`<br/>
+ String id() default "0";
+String name() default "'DEFAULT'";  
 `}`<br/>
 Although a relatively simple implementation, it’s worth noting what the two meta-annotations are used for.
 
@@ -44,7 +45,7 @@ We’ve also included the @Component annotation, as our class also needs to be a
 This will be an annotated method that lives in our aspect:
 
 
-`@Around("@annotation(LogExecutionTime)")`<br/>
+`@Around("@annotation(LoggedInBy)")`<br/>
 `public Object logExecutionTime(ProceedingJoinPoint joinPoint) throws Throwable {`<br/>
    ` return joinPoint.proceed();`<br/>
 `}`<br/>
@@ -52,9 +53,9 @@ Technically this doesn’t change the behavior of anything yet, but there’s st
 
 First, we have annotated our method with @Around. This is our advice, and around advice means we are adding extra code both before and after method execution. There are other types of advice, such as before and after but they will be left out of scope for this article.
 
-Next, our @Around annotation has a point cut argument. Our pointcut just says, ‘Apply this advice any method which is annotated with @LogExecutionTime.’ There are lots of other types of pointcuts, but they will again be left out if scope.
+Next, our @Around annotation has a point cut argument. Our pointcut just says, ‘Apply this advice any method which is annotated with @LoggedInBy.’ There are lots of other types of pointcuts, but they will again be left out if scope.
 
-The method logExecutionTime() itself is our advice. There is a single argument, ProceedingJoinPoint. In our case, this will be an executing method which has been annotated with @LogExecutionTime. 
+The method LoggedInBy() itself is our advice. There is a single argument, ProceedingJoinPoint. In our case, this will be an executing method which has been annotated with @LoggedInBy. 
 
 Finally, when our annotated method ends up being called, what will happen is our advice will be called first. Then it’s up to our advice to decide what to do next. In our case, our advice is doing nothing other than calling proceed(), which is the just calling the original annotated method.
 
@@ -62,8 +63,8 @@ Finally, when our annotated method ends up being called, what will happen is our
 Now we have our skeleton in place, all we need to do is add some extra logic to our advice. This will be what logs the execution time in addition to calling the original method. Let’s add this extra behavior to our advice:
 
 
-`@Around("@annotation(LogExecutionTime)")`<br/>
-`public Object logExecutionTime(ProceedingJoinPoint joinPoint) throws Throwable {`<br/>
+`@Around("@annotation(LoggedInBy)")`<br/>
+`public Object LoggedInBy(ProceedingJoinPoint joinPoint) throws Throwable {`<br/>
   `  long start = System.currentTimeMillis();`<br/>
  
     `Object proceed = joinPoint.proceed();`<br/>
@@ -75,9 +76,9 @@ Now we have our skeleton in place, all we need to do is add some extra logic to 
 `}`<br/>
 Again, we’ve not done anything that’s particularly complicated here. We’ve just recorded the current time, executed the method, then printed the amount of time it took to the console. We’re also logging the method signature, which is provided to use the joinpoint instance. We would also be able to gain access to other bits of information if we wanted to, such as method arguments.
 
-Now, let’s try annotating a method with @LogExecutionTime, and then executing it to see what happens. Note that this must be a Spring Bean to work correctly:
+Now, let’s try annotating a method with @LoggedInBy, and then executing it to see what happens. Note that this must be a Spring Bean to work correctly:
 
-`@LogExecutionTime`<br/>
+`@LoggedInBy`<br/>
 `public void serve() throws InterruptedException {`<br/>
     `Thread.sleep(2000);`<br/>
 `}`<br/>
