@@ -1,8 +1,8 @@
 Welcome to the spring-boot-custom-annotation-aop wiki!
 
 ### What is an AOP Annotation?
-it is a way for adding behavior to existing code without modifying that code.
-3. Maven Dependency
+it is a way for adding behavior to existing code without modifying that code.<br>
+### Maven Dependency
 First, let’s add our Maven dependencies.
 
 For this example, we’ll be using Spring Boot, as its convention over configuration approach lets us get up and running as quickly as possible:
